@@ -1,0 +1,11 @@
+{
+  "_instructions": "Fill in each entry before running scorer.py. 'rubric' is a short list of key facts a correct answer must include. 'source_slides' lists the filename(s) and page number(s) where the answer lives.",
+  "questions": [
+    {
+      "id": "q001",
+      "question": "",
+      "rubric": [],
+      "source_slides": []
+    }
+  ]
+}
