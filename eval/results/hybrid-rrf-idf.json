@@ -1,0 +1,792 @@
+{
+  "run_name": "hybrid-rrf-idf",
+  "timestamp": "2026-07-14T02:16:13.651594+00:00",
+  "question_count": 8,
+  "mean_score": 0.74,
+  "results": [
+    {
+      "id": "q001",
+      "question": "What is the difference between L1 and L2 regularization?",
+      "rubric": [
+        "L1 regularization adds the absolute values of weights to the loss function",
+        "L2 regularization adds the squared values of weights to the loss function",
+        "Both methods improve generalization by discouraging complex models that overfit"
+      ],
+      "source_slides": [
+        "Week 5 slide 15"
+      ],
+      "answer": "The main difference between L1 and L2 regularization is how they penalize weights in the loss function. L1 regularization adds the absolute values of weights to the loss function [Week 5 slide 15], while L2 regularization adds the squared values of weights [Week 5 slide 15]. Both techniques help prevent overfitting by discouraging complex models [Week 5 slide 15] and can be used to address variance in the bias-variance tradeoff [Week 3 slide 42]. L1 and L2 regularization can be used in various models, including gradient boosting models, to mitigate overfitting [Week 3 slide 24]. The choice of regularization technique may depend on the specific problem and model, but both can help improve the model's generalization to unseen data [Week 5 slide 15].",
+      "citations": [
+        "Week 5 slide 15",
+        "Week 3 slide 24",
+        "Week 3 slide 42"
+      ],
+      "score": 1.0,
+      "judge_reasoning": "The student answer covers all the required key facts, including the definitions of L1 and L2 regularization and their role in improving generalization by discouraging complex models that overfit.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 8.12,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What are the key properties of L1 regularization in machine learning models?",
+              "What are the key properties of L2 regularization in machine learning models?",
+              "What are the practical differences and advantages of using L1 versus L2 regularization in terms of model performance and overfitting prevention?"
+            ]
+          },
+          "timestamp": 1783995332.4654
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 7,
+            "sources": [
+              "Week 5 slide 15",
+              "Week 4 slide 24",
+              "Week 6 slide 24",
+              "Week 3 slide 24",
+              "Week 3 slide 42",
+              "Week 4 slide 19",
+              "Week 5 slide 16"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995336.44699
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 5 slide 15": 3,
+              "Week 4 slide 24": 1,
+              "Week 6 slide 24": 2,
+              "Week 3 slide 24": 4,
+              "Week 3 slide 42": 3,
+              "Week 4 slide 19": 2,
+              "Week 5 slide 16": 2
+            },
+            "kept": 3,
+            "dropped": 4
+          },
+          "timestamp": 1783995336.962614
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "The main difference between L1 and L2 regularization is how they penalize weights in the loss function. L1 regularization adds the absolute values of weights to the loss function [Week 5 slide 15], while L2 regularization adds the squared values of weights [Week 5 slide 15]. Both techniques help prevent overfitting by discouraging complex models [Week 5 slide 15] and can be used to address variance in the bias-variance tradeoff [Week 3 slide 42]. L1 and L2 regularization can be used in various models, including gradient boosting models, to mitigate overfitting [Week 3 slide 24]. The choice of regularization technique may depend on the specific problem and model, but both can help improve the model's generalization to unseen data [Week 5 slide 15].",
+            "citations": [
+              "Week 5 slide 15",
+              "Week 3 slide 24",
+              "Week 3 slide 42"
+            ]
+          },
+          "timestamp": 1783995337.671607
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995337.6728199
+        }
+      ]
+    },
+    {
+      "id": "q002",
+      "question": "What is dropout and how does it prevent overfitting?",
+      "rubric": [
+        "Dropout randomly deactivates a fraction of neurons during each training step",
+        "It prevents neurons from co-adapting, forcing the network to learn redundant representations",
+        "At inference time dropout is turned off and weights are scaled accordingly"
+      ],
+      "source_slides": [
+        "Week 5 slide 16"
+      ],
+      "answer": "Dropout is a layer regularization technique that prevents overfitting by randomly ignoring the output of a chosen percentage of neurons during training, encouraging distributed representation learning and reducing reliance on specific neurons [Week 5 slide 16]. This technique helps to prevent overfitting and improves generalization, although it may not always be effective and sometimes increasing the network size can be a viable alternative [Week 5 slide 16]. Overfitting occurs when a model is too complex and fits the training data too closely, resulting in poor generalization to new data, and can be addressed through regularization techniques like dropout [Week 3 slide 42]. By using dropout, a model can achieve a better balance between bias and variance, minimizing both underfitting and overfitting [Week 3 slide 42].",
+      "citations": [
+        "Week 5 slide 16",
+        "Week 3 slide 42"
+      ],
+      "score": 0.67,
+      "judge_reasoning": "The student answer correctly covers the first two rubric points about dropout's mechanism and its effect on preventing overfitting, but fails to explicitly mention that dropout is turned off and weights are scaled accordingly at inference time.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 1.94,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What is the role of dropout layers in a neural network architecture?",
+              "How does the dropout process affect the training of individual neurons and layers?",
+              "What are the advantages of using dropout in preventing overfitting and improving model generalization?"
+            ]
+          },
+          "timestamp": 1783995341.135226
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 9,
+            "sources": [
+              "Week 5 slide 16",
+              "Week 6 slide 10",
+              "Week 5 slide 6",
+              "Week 5 slide 13",
+              "Week 5 slide 10",
+              "Week 6 slide 24",
+              "Week 3 slide 42",
+              "Week 7 slide 26",
+              "Unknown slide 1.0"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995341.282018
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 5 slide 16": 5,
+              "Week 6 slide 10": 2,
+              "Week 5 slide 6": 3,
+              "Week 5 slide 13": 4,
+              "Week 5 slide 10": 5,
+              "Week 6 slide 24": 1,
+              "Week 3 slide 42": 4,
+              "Week 7 slide 26": 2,
+              "Unknown slide 1.0": 1
+            },
+            "kept": 5,
+            "dropped": 4
+          },
+          "timestamp": 1783995341.571142
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "Dropout is a layer regularization technique that prevents overfitting by randomly ignoring the output of a chosen percentage of neurons during training, encouraging distributed representation learning and reducing reliance on specific neurons [Week 5 slide 16]. This technique helps to prevent overfitting and improves generalization, although it may not always be effective and sometimes increasing the network size can be a viable alternative [Week 5 slide 16]. Overfitting occurs when a model is too complex and fits the training data too closely, resulting in poor generalization to new data, and can be addressed through regularization techniques like dropout [Week 3 slide 42]. By using dropout, a model can achieve a better balance between bias and variance, minimizing both underfitting and overfitting [Week 3 slide 42].",
+            "citations": [
+              "Week 5 slide 16",
+              "Week 3 slide 42"
+            ]
+          },
+          "timestamp": 1783995342.6270988
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995342.627789
+        }
+      ]
+    },
+    {
+      "id": "q003",
+      "question": "Explain the bias-variance tradeoff in machine learning.",
+      "rubric": [
+        "Bias is error from overly simplistic assumptions; high bias causes underfitting",
+        "Variance is sensitivity to fluctuations in training data; high variance causes overfitting",
+        "The tradeoff means reducing bias typically increases variance and vice versa",
+        "The goal is to find a model complexity that minimises total error (bias\u00b2 + variance + noise)"
+      ],
+      "source_slides": [
+        "Week 3 slide 41",
+        "Week 3 slide 42"
+      ],
+      "answer": "The bias-variance tradeoff in machine learning refers to the tradeoff between model complexity and prediction error, comprising bias, variance, and irreducible error [Week 3 slide 41]. Bias occurs due to overly simplistic assumptions, leading to underfitting, while variance occurs due to sensitivity to small fluctuations in the training data, leading to overfitting [Week 3 slide 41]. To manage this tradeoff, the goal is to find a balance where both bias and variance are minimized, avoiding underfitting and overfitting [Week 3 slide 42]. Strategies to address bias include increasing model complexity and ensuring sufficient training data, while strategies to address variance include using regularization techniques and reducing model complexity if overfitting occurs [Week 3 slide 42]. The total error decreases with increasing model complexity up to a point, then increases due to overfitting [Week 3 slide 42]. Understanding the bias-variance tradeoff is a key concept in machine learning, as highlighted in the lecture's sample questions [Week 3 slide 43].",
+      "citations": [
+        "Week 3 slide 41",
+        "Week 3 slide 43",
+        "Week 3 slide 42"
+      ],
+      "score": 1.0,
+      "judge_reasoning": "The student answer correctly and completely covers all the key facts in the rubric, including the definitions of bias and variance, the tradeoff between them, and the goal of minimizing total error.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 1.58,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What are the key components that contribute to bias in machine learning models?",
+              "How does variance affect the performance of machine learning models?",
+              "What are the practical differences and advantages of balancing bias and variance in model selection and training?"
+            ]
+          },
+          "timestamp": 1783995343.5163221
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 9,
+            "sources": [
+              "Unknown slide 3.1",
+              "Week 4 slide 24",
+              "Week 6 slide 24",
+              "Week 3 slide 41",
+              "Unknown slide 4",
+              "Week 3 slide 43",
+              "Week 3 slide 42",
+              "Week 4 slide 19",
+              "Week 9 slide 47"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995343.642254
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Unknown slide 3.1": 2,
+              "Week 4 slide 24": 2,
+              "Week 6 slide 24": 2,
+              "Week 3 slide 41": 5,
+              "Unknown slide 4": 2,
+              "Week 3 slide 43": 5,
+              "Week 3 slide 42": 5,
+              "Week 4 slide 19": 2,
+              "Week 9 slide 47": 2
+            },
+            "kept": 3,
+            "dropped": 6
+          },
+          "timestamp": 1783995343.944727
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "The bias-variance tradeoff in machine learning refers to the tradeoff between model complexity and prediction error, comprising bias, variance, and irreducible error [Week 3 slide 41]. Bias occurs due to overly simplistic assumptions, leading to underfitting, while variance occurs due to sensitivity to small fluctuations in the training data, leading to overfitting [Week 3 slide 41]. To manage this tradeoff, the goal is to find a balance where both bias and variance are minimized, avoiding underfitting and overfitting [Week 3 slide 42]. Strategies to address bias include increasing model complexity and ensuring sufficient training data, while strategies to address variance include using regularization techniques and reducing model complexity if overfitting occurs [Week 3 slide 42]. The total error decreases with increasing model complexity up to a point, then increases due to overfitting [Week 3 slide 42]. Understanding the bias-variance tradeoff is a key concept in machine learning, as highlighted in the lecture's sample questions [Week 3 slide 43].",
+            "citations": [
+              "Week 3 slide 41",
+              "Week 3 slide 43",
+              "Week 3 slide 42"
+            ]
+          },
+          "timestamp": 1783995344.6910741
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995344.691704
+        }
+      ]
+    },
+    {
+      "id": "q004",
+      "question": "How does the learning rate affect neural network training?",
+      "rubric": [
+        "The learning rate is a hyperparameter that controls the size of weight updates during backpropagation",
+        "Too large a learning rate risks overshooting the global minimum",
+        "Too small a learning rate leads to slow training and precise but slow convergence",
+        "Adaptive methods such as Adam or RMSprop can adjust the learning rate dynamically"
+      ],
+      "source_slides": [
+        "Week 5 slide 12"
+      ],
+      "answer": "The learning rate affects neural network training by determining the step size for weight updates [Week 5 slide 10]. A higher learning rate can lead to faster convergence, but may also cause oscillations, while a lower learning rate can lead to more stable convergence, but may be slower [implied by Week 5 slide 10, but exact effects not explicitly stated]. The learning rate is used in conjunction with gradients to update weights during the backpropagation process [Week 5 slide 10]. Different optimization algorithms, such as Adam, SGD, RMSprop, and AdaGrad, adjust learning rates and gradients differently to improve training convergence [Week 5 slide 10]. However, the exact effects of different learning rates on training are not fully explained in the provided excerpt.",
+      "citations": [
+        "Week 5 slide 10"
+      ],
+      "score": 0.5,
+      "judge_reasoning": "The student answer partially covers the rubric points by mentioning the learning rate's effect on convergence and its use in backpropagation, but fails to fully explain the risks of too large or too small a learning rate and only briefly mentions adaptive methods without elaboration.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 1.89,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What are the key components involved in neural network training where the learning rate has an impact?",
+              "How does the learning rate influence the convergence and stability of the training process?",
+              "What are the advantages and practical differences of using different learning rate schedules during neural network training?"
+            ]
+          },
+          "timestamp": 1783995345.662099
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 7,
+            "sources": [
+              "Week 5 slide 10",
+              "Week 6 slide 24",
+              "Week 5 slide 12",
+              "Unknown slide 1.0",
+              "Week 6 slide 15",
+              "Unknown slide 4",
+              "Week 5 slide 14"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995345.736093
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 5 slide 10": 3,
+              "Week 6 slide 24": 1,
+              "Week 5 slide 12": 1,
+              "Unknown slide 1.0": 1,
+              "Week 6 slide 15": 2,
+              "Unknown slide 4": 1,
+              "Week 5 slide 14": 1
+            },
+            "kept": 1,
+            "dropped": 6
+          },
+          "timestamp": 1783995346.284109
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "The learning rate affects neural network training by determining the step size for weight updates [Week 5 slide 10]. A higher learning rate can lead to faster convergence, but may also cause oscillations, while a lower learning rate can lead to more stable convergence, but may be slower [implied by Week 5 slide 10, but exact effects not explicitly stated]. The learning rate is used in conjunction with gradients to update weights during the backpropagation process [Week 5 slide 10]. Different optimization algorithms, such as Adam, SGD, RMSprop, and AdaGrad, adjust learning rates and gradients differently to improve training convergence [Week 5 slide 10]. However, the exact effects of different learning rates on training are not fully explained in the provided excerpt.",
+            "citations": [
+              "Week 5 slide 10"
+            ]
+          },
+          "timestamp": 1783995347.100749
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995347.101088
+        }
+      ]
+    },
+    {
+      "id": "q005",
+      "question": "What is backpropagation and what role does it play in training a neural network?",
+      "rubric": [
+        "Backpropagation computes gradients of the loss with respect to each weight using the chain rule",
+        "Gradients flow backward from the output layer through each layer to the input",
+        "The computed gradients are used by an optimiser (e.g. gradient descent) to update the weights"
+      ],
+      "source_slides": [
+        "Week 5 slide 10"
+      ],
+      "answer": "Backpropagation is an algorithm for training neural networks that adjusts weights to minimize error using gradient descent [Week 5 slide 10]. It involves a forward pass to calculate output, computing the loss, propagating the error backward, and updating weights using gradients and a learning rate [Week 5 slide 10]. Backpropagation plays a crucial role in training a neural network by allowing it to learn from its errors and adjust its weights accordingly. However, it can be affected by the vanishing gradient problem, which occurs in deep neural networks and causes gradients to become very small, making weight updates ineffective [Week 5 slide 13]. This issue can be mitigated using solutions such as ReLU activation, batch normalization, and residual networks [Week 5 slide 13]. Overall, backpropagation is a key component of neural network training, and understanding its role and potential challenges is essential for effective deep learning [Week 5 slide 10].",
+      "citations": [
+        "Week 5 slide 10",
+        "Week 5 slide 13"
+      ],
+      "score": 0.5,
+      "judge_reasoning": "The student answer partially covers the rubric points by mentioning the computation of gradients and their use in updating weights, but fails to explicitly state that backpropagation computes gradients using the chain rule and that gradients flow backward from the output layer through each layer to the input.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 2.03,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What are the key components involved in the backpropagation process, such as forward pass, error calculation, and weight updates?",
+              "How do the different layers of a neural network, including input, hidden, and output layers, interact during backpropagation?",
+              "What are the advantages and practical differences of using backpropagation for training neural networks, compared to other optimization methods?"
+            ]
+          },
+          "timestamp": 1783995348.081952
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 9,
+            "sources": [
+              "Week 5 slide 10",
+              "Week 6 slide 24",
+              "Week 5 slide 13",
+              "Week 5 slide 9",
+              "Week 6 slide 10",
+              "Week 5 slide 7",
+              "Week 6 slide 18",
+              "Week 4 slide 19",
+              "Week 5 slide 4"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995348.2838578
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 5 slide 10": 4,
+              "Week 6 slide 24": 1,
+              "Week 5 slide 13": 3,
+              "Week 5 slide 9": 2,
+              "Week 6 slide 10": 1,
+              "Week 5 slide 7": 2,
+              "Week 6 slide 18": 1,
+              "Week 4 slide 19": 1,
+              "Week 5 slide 4": 2
+            },
+            "kept": 2,
+            "dropped": 7
+          },
+          "timestamp": 1783995348.683775
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "Backpropagation is an algorithm for training neural networks that adjusts weights to minimize error using gradient descent [Week 5 slide 10]. It involves a forward pass to calculate output, computing the loss, propagating the error backward, and updating weights using gradients and a learning rate [Week 5 slide 10]. Backpropagation plays a crucial role in training a neural network by allowing it to learn from its errors and adjust its weights accordingly. However, it can be affected by the vanishing gradient problem, which occurs in deep neural networks and causes gradients to become very small, making weight updates ineffective [Week 5 slide 13]. This issue can be mitigated using solutions such as ReLU activation, batch normalization, and residual networks [Week 5 slide 13]. Overall, backpropagation is a key component of neural network training, and understanding its role and potential challenges is essential for effective deep learning [Week 5 slide 10].",
+            "citations": [
+              "Week 5 slide 10",
+              "Week 5 slide 13"
+            ]
+          },
+          "timestamp": 1783995349.566444
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995349.567061
+        }
+      ]
+    },
+    {
+      "id": "q006",
+      "question": "What are ensemble methods, and how does bagging work?",
+      "rubric": [
+        "Ensemble methods combine multiple models to achieve better performance than any single model",
+        "Bagging trains multiple models on different bootstrap samples of the training data",
+        "Predictions are aggregated by majority vote (classification) or averaging (regression)",
+        "Bagging reduces variance without significantly increasing bias"
+      ],
+      "source_slides": [
+        "Week 3 slide 18",
+        "Week 3 slide 19"
+      ],
+      "answer": "Ensemble methods combine multiple models to improve overall performance by reducing bias, variance, or both [Week 3 slide 18]. Bagging is a type of ensemble method that trains multiple models on different bootstrap samples of the dataset and combines their predictions, such as through averaging for regression or majority voting for classification [Week 3 slide 19]. This approach reduces overfitting and improves the stability and accuracy of the model [Week 3 slide 19]. A key example of bagging is Random Forest, which uses decision trees as base models [Week 3 slide 19]. By averaging the predictions of multiple models, bagging can improve the overall performance of the model [Week 3 slide 19]. Overall, bagging is a useful ensemble method for improving model performance and stability [Week 3 slide 18].",
+      "citations": [
+        "Week 3 slide 18",
+        "Week 3 slide 19"
+      ],
+      "score": 0.75,
+      "judge_reasoning": "The student answer covers most of the required points, including the definition of ensemble methods, the process of bagging, and the aggregation of predictions, but does not explicitly state that bagging reduces variance without significantly increasing bias.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 2.06,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What are the key components of ensemble methods in machine learning?",
+              "How does the bagging algorithm work in terms of its training and prediction process?",
+              "What are the advantages and practical differences of using bagging compared to other ensemble methods?"
+            ]
+          },
+          "timestamp": 1783995350.4793851
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 6,
+            "sources": [
+              "Week 3 slide 18",
+              "Week 3 slide 19",
+              "Week 3 slide 21",
+              "Week 3 slide 20",
+              "Week 6 slide 24",
+              "Week 4 slide 19"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995350.6606772
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 3 slide 18": 5,
+              "Week 3 slide 19": 4,
+              "Week 3 slide 21": 1,
+              "Week 3 slide 20": 1,
+              "Week 6 slide 24": 1,
+              "Week 4 slide 19": 1
+            },
+            "kept": 2,
+            "dropped": 4
+          },
+          "timestamp": 1783995351.0584168
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "Ensemble methods combine multiple models to improve overall performance by reducing bias, variance, or both [Week 3 slide 18]. Bagging is a type of ensemble method that trains multiple models on different bootstrap samples of the dataset and combines their predictions, such as through averaging for regression or majority voting for classification [Week 3 slide 19]. This approach reduces overfitting and improves the stability and accuracy of the model [Week 3 slide 19]. A key example of bagging is Random Forest, which uses decision trees as base models [Week 3 slide 19]. By averaging the predictions of multiple models, bagging can improve the overall performance of the model [Week 3 slide 19]. Overall, bagging is a useful ensemble method for improving model performance and stability [Week 3 slide 18].",
+            "citations": [
+              "Week 3 slide 18",
+              "Week 3 slide 19"
+            ]
+          },
+          "timestamp": 1783995352.103067
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995352.10369
+        }
+      ]
+    },
+    {
+      "id": "q007",
+      "question": "What is the difference between the ROC curve and the precision-recall curve, and when should you use each?",
+      "rubric": [
+        "The ROC curve plots true positive rate vs false positive rate across all classification thresholds",
+        "The precision-recall curve plots precision vs recall and is better suited to imbalanced datasets",
+        "AUC-ROC summarises overall discriminability; AU-PRC better reflects performance on the minority class",
+        "ROC is preferred when class distribution is balanced; PRC is preferred when positives are rare"
+      ],
+      "source_slides": [
+        "Week 3 slide 12",
+        "Week 3 slide 13"
+      ],
+      "answer": "The difference between the ROC curve and the precision-recall curve lies in the metrics they plot and their sensitivity to class imbalance [Week 3 slide 13]. The ROC curve plots the True Positive Rate against the False Positive Rate, evaluating a model's ability to distinguish between classes [Week 3 slide 12], whereas the precision-recall curve plots precision against recall, highlighting the tradeoff between these two metrics, especially in imbalanced datasets [Week 3 slide 11]. You should use the precision-recall curve when classes are imbalanced, or when evaluating models with a focus on the minority class [Week 3 slide 11], and the ROC curve for general-purpose classification or understanding the model's ranking ability [Week 3 slide 13]. The precision-recall curve is more informative when positives are rare, while the ROC curve is less sensitive to class imbalance [Week 3 slide 13].",
+      "citations": [
+        "Week 3 slide 11",
+        "Week 3 slide 12",
+        "Week 3 slide 13"
+      ],
+      "score": 0.75,
+      "judge_reasoning": "The student answer covers most of the key points, including the difference between ROC and precision-recall curves, their suitability for imbalanced datasets, and the preference for using each, but does not explicitly mention AUC-ROC and AU-PRC or fully articulate their roles in summarizing performance.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 6.89,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What are the key components and differences in the calculation of the ROC curve and the precision-recall curve?",
+              "How do the ROC curve and precision-recall curve compare in terms of their sensitivity to class imbalance and threshold selection?",
+              "What are the advantages and practical differences of using the ROC curve versus the precision-recall curve in evaluating the performance of a classification model?"
+            ]
+          },
+          "timestamp": 1783995353.141147
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 6,
+            "sources": [
+              "Week 3 slide 11",
+              "Week 3 slide 12",
+              "Week 3 slide 13",
+              "Week 4 slide 19",
+              "Week 2 slide 26",
+              "Week 3 slide 43"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995353.2602391
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 3 slide 11": 3,
+              "Week 3 slide 12": 5,
+              "Week 3 slide 13": 4,
+              "Week 4 slide 19": 1,
+              "Week 2 slide 26": 2,
+              "Week 3 slide 43": 1
+            },
+            "kept": 3,
+            "dropped": 3
+          },
+          "timestamp": 1783995354.6525178
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "The difference between the ROC curve and the precision-recall curve lies in the metrics they plot and their sensitivity to class imbalance [Week 3 slide 13]. The ROC curve plots the True Positive Rate against the False Positive Rate, evaluating a model's ability to distinguish between classes [Week 3 slide 12], whereas the precision-recall curve plots precision against recall, highlighting the tradeoff between these two metrics, especially in imbalanced datasets [Week 3 slide 11]. You should use the precision-recall curve when classes are imbalanced, or when evaluating models with a focus on the minority class [Week 3 slide 11], and the ROC curve for general-purpose classification or understanding the model's ranking ability [Week 3 slide 13]. The precision-recall curve is more informative when positives are rare, while the ROC curve is less sensitive to class imbalance [Week 3 slide 13].",
+            "citations": [
+              "Week 3 slide 11",
+              "Week 3 slide 12",
+              "Week 3 slide 13"
+            ]
+          },
+          "timestamp": 1783995359.491353
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995359.492021
+        }
+      ]
+    },
+    {
+      "id": "q008",
+      "question": "How do convolutional neural networks process image data differently from fully connected networks?",
+      "rubric": [
+        "CNNs apply learned filters across spatial locations, sharing weights across the image",
+        "Convolutional layers detect local patterns such as edges, textures, and shapes",
+        "Pooling layers downsample feature maps, reducing spatial dimensions and providing translation invariance",
+        "This is more parameter-efficient than fully connected layers for image inputs"
+      ],
+      "source_slides": [
+        "Week 6 slide 11"
+      ],
+      "answer": "Convolutional neural networks (CNNs) process image data differently from fully connected networks in that they utilize convolutional and pooling layers to extract spatial features from images [Week 6 slide 4]. These layers allow CNNs to specialize in image and spatial data, making them suitable for applications such as image recognition, object detection, and segmentation [Week 6 slide 4]. In contrast, fully connected networks, which are also known as dense layers, connect each neuron to every neuron in the previous layer and feed forward to the next layer, making the final predictions based on the extracted features [Week 6 slide 10]. The output of the convolutional and pooling layers is flattened into a single long vector before being fed into the fully connected layers [Week 6 slide 10]. This difference in architecture enables CNNs to be more robust to small translations and distortions, and to reduce the number of parameters and computational cost [Week 6 slide 8]. Overall, the combination of convolutional, pooling, and fully connected layers in CNNs allows for efficient and effective processing of image data [Week 6 slide 11].",
+      "citations": [
+        "Week 6 slide 10",
+        "Week 6 slide 8",
+        "Week 6 slide 4",
+        "Week 6 slide 11"
+      ],
+      "score": 0.75,
+      "judge_reasoning": "The student answer covers key points about convolutional and pooling layers, as well as parameter efficiency, but does not explicitly mention learned filters, shared weights, or the specific local patterns detected by convolutional layers.",
+      "check_has_citation": true,
+      "check_retrieval_non_empty": true,
+      "elapsed_s": 8.91,
+      "trace": [
+        {
+          "node": "query_decomposer",
+          "status": "done",
+          "output": {
+            "sub_questions": [
+              "What is the role of convolutional and pooling layers in processing image data in convolutional neural networks?",
+              "How do fully connected networks process image data, and what are their limitations compared to convolutional neural networks?",
+              "What advantages do convolutional neural networks have over fully connected networks in terms of image processing, such as feature extraction and spatial hierarchy preservation?"
+            ]
+          },
+          "timestamp": 1783995362.663764
+        },
+        {
+          "node": "retriever",
+          "status": "done",
+          "output": {
+            "num_chunks": 7,
+            "sources": [
+              "Week 6 slide 24",
+              "Week 6 slide 10",
+              "Week 6 slide 8",
+              "Week 6 slide 4",
+              "Week 6 slide 11",
+              "Week 7 slide 8",
+              "Week 6 slide 16"
+            ],
+            "mode": "hybrid-rrf"
+          },
+          "timestamp": 1783995362.770323
+        },
+        {
+          "node": "self_critique",
+          "status": "done",
+          "output": {
+            "scores": {
+              "Week 6 slide 24": 2,
+              "Week 6 slide 10": 4,
+              "Week 6 slide 8": 3,
+              "Week 6 slide 4": 4,
+              "Week 6 slide 11": 3,
+              "Week 7 slide 8": 1,
+              "Week 6 slide 16": 1
+            },
+            "kept": 4,
+            "dropped": 3
+          },
+          "timestamp": 1783995367.2729988
+        },
+        {
+          "node": "synthesizer",
+          "status": "done",
+          "output": {
+            "answer": "Convolutional neural networks (CNNs) process image data differently from fully connected networks in that they utilize convolutional and pooling layers to extract spatial features from images [Week 6 slide 4]. These layers allow CNNs to specialize in image and spatial data, making them suitable for applications such as image recognition, object detection, and segmentation [Week 6 slide 4]. In contrast, fully connected networks, which are also known as dense layers, connect each neuron to every neuron in the previous layer and feed forward to the next layer, making the final predictions based on the extracted features [Week 6 slide 10]. The output of the convolutional and pooling layers is flattened into a single long vector before being fed into the fully connected layers [Week 6 slide 10]. This difference in architecture enables CNNs to be more robust to small translations and distortions, and to reduce the number of parameters and computational cost [Week 6 slide 8]. Overall, the combination of convolutional, pooling, and fully connected layers in CNNs allows for efficient and effective processing of image data [Week 6 slide 11].",
+            "citations": [
+              "Week 6 slide 10",
+              "Week 6 slide 8",
+              "Week 6 slide 4",
+              "Week 6 slide 11"
+            ]
+          },
+          "timestamp": 1783995371.061151
+        },
+        {
+          "node": "confidence_check",
+          "status": "done",
+          "output": {
+            "confidence": 1.0,
+            "retry_count": 0,
+            "decision": "done",
+            "note": "stub \u2014 confidence scoring not yet implemented"
+          },
+          "timestamp": 1783995371.061816
+        }
+      ]
+    }
+  ]
+}

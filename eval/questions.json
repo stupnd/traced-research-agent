@@ -1,11 +1,89 @@
 {
-  "_instructions": "Fill in each entry before running scorer.py. 'rubric' is a short list of key facts a correct answer must include. 'source_slides' lists the filename(s) and page number(s) where the answer lives.",
   "questions": [
     {
       "id": "q001",
-      "question": "",
-      "rubric": [],
-      "source_slides": []
+      "question": "What is the difference between L1 and L2 regularization?",
+      "rubric": [
+        "L1 regularization adds the absolute values of weights to the loss function",
+        "L2 regularization adds the squared values of weights to the loss function",
+        "Both methods improve generalization by discouraging complex models that overfit"
+      ],
+      "source_slides": ["Week 5 slide 15"]
+    },
+    {
+      "id": "q002",
+      "question": "What is dropout and how does it prevent overfitting?",
+      "rubric": [
+        "Dropout randomly deactivates a fraction of neurons during each training step",
+        "It prevents neurons from co-adapting, forcing the network to learn redundant representations",
+        "At inference time dropout is turned off and weights are scaled accordingly"
+      ],
+      "source_slides": ["Week 5 slide 16"]
+    },
+    {
+      "id": "q003",
+      "question": "Explain the bias-variance tradeoff in machine learning.",
+      "rubric": [
+        "Bias is error from overly simplistic assumptions; high bias causes underfitting",
+        "Variance is sensitivity to fluctuations in training data; high variance causes overfitting",
+        "The tradeoff means reducing bias typically increases variance and vice versa",
+        "The goal is to find a model complexity that minimises total error (bias² + variance + noise)"
+      ],
+      "source_slides": ["Week 3 slide 41", "Week 3 slide 42"]
+    },
+    {
+      "id": "q004",
+      "question": "How does the learning rate affect neural network training?",
+      "rubric": [
+        "The learning rate is a hyperparameter that controls the size of weight updates during backpropagation",
+        "Too large a learning rate risks overshooting the global minimum",
+        "Too small a learning rate leads to slow training and precise but slow convergence",
+        "Adaptive methods such as Adam or RMSprop can adjust the learning rate dynamically"
+      ],
+      "source_slides": ["Week 5 slide 12"]
+    },
+    {
+      "id": "q005",
+      "question": "What is backpropagation and what role does it play in training a neural network?",
+      "rubric": [
+        "Backpropagation computes gradients of the loss with respect to each weight using the chain rule",
+        "Gradients flow backward from the output layer through each layer to the input",
+        "The computed gradients are used by an optimiser (e.g. gradient descent) to update the weights"
+      ],
+      "source_slides": ["Week 5 slide 10"]
+    },
+    {
+      "id": "q006",
+      "question": "What are ensemble methods, and how does bagging work?",
+      "rubric": [
+        "Ensemble methods combine multiple models to achieve better performance than any single model",
+        "Bagging trains multiple models on different bootstrap samples of the training data",
+        "Predictions are aggregated by majority vote (classification) or averaging (regression)",
+        "Bagging reduces variance without significantly increasing bias"
+      ],
+      "source_slides": ["Week 3 slide 18", "Week 3 slide 19"]
+    },
+    {
+      "id": "q007",
+      "question": "What is the difference between the ROC curve and the precision-recall curve, and when should you use each?",
+      "rubric": [
+        "The ROC curve plots true positive rate vs false positive rate across all classification thresholds",
+        "The precision-recall curve plots precision vs recall and is better suited to imbalanced datasets",
+        "AUC-ROC summarises overall discriminability; AU-PRC better reflects performance on the minority class",
+        "ROC is preferred when class distribution is balanced; PRC is preferred when positives are rare"
+      ],
+      "source_slides": ["Week 3 slide 12", "Week 3 slide 13"]
+    },
+    {
+      "id": "q008",
+      "question": "How do convolutional neural networks process image data differently from fully connected networks?",
+      "rubric": [
+        "CNNs apply learned filters across spatial locations, sharing weights across the image",
+        "Convolutional layers detect local patterns such as edges, textures, and shapes",
+        "Pooling layers downsample feature maps, reducing spatial dimensions and providing translation invariance",
+        "This is more parameter-efficient than fully connected layers for image inputs"
+      ],
+      "source_slides": ["Week 6 slide 11"]
     }
   ]
 }

@@ -22,7 +22,7 @@ from dotenv import load_dotenv
 
 load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 
-AGENT_URL = os.getenv("AGENT_URL", "http://localhost:8000/ask")
+AGENT_URL = os.getenv("AGENT_URL", "http://localhost:8000/query")
 QUESTIONS_FILE = Path(__file__).parent / "questions.json"
 RESULTS_DIR = Path(__file__).parent / "results"
 
@@ -61,8 +61,8 @@ def run_agent(question: str) -> dict:
 
     answer = result_event["output"]["answer"] if result_event else ""
     citations = result_event["output"].get("citations", []) if result_event else []
-    retrieve_event = next((e for e in trace if e.get("node") == "retrieve"), None)
-    chunks = retrieve_event["output"].get("chunks", []) if retrieve_event else []
+    retrieve_event = next((e for e in trace if e.get("node") == "retriever"), None)
+    chunks = retrieve_event["output"].get("sources", []) if retrieve_event else []
 
     return {
         "answer": answer,
@@ -87,10 +87,10 @@ def check_retrieval_non_empty(agent_result: dict) -> bool:
 # ── LLM-as-judge ─────────────────────────────────────────────────────────────
 
 def llm_judge(question: str, rubric: list[str], answer: str) -> dict:
-    """Call Claude to score the answer 0.0–1.0 against the rubric."""
-    import anthropic
+    """Call an LLM to score the answer 0.0–1.0 against the rubric."""
+    from langchain_groq import ChatGroq
+    from langchain_core.messages import HumanMessage
 
-    client = anthropic.Anthropic()
     prompt = (
         "You are an evaluator for a machine learning course Q&A system.\n\n"
         f"Question: {question}\n\n"
@@ -101,12 +101,9 @@ def llm_judge(question: str, rubric: list[str], answer: str) -> dict:
         "and completely. Partial credit is fine.\n"
         'Reply with JSON only: {"score": <float>, "reasoning": "<one sentence>"}'
     )
-    msg = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=256,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return json.loads(msg.content[0].text)
+    llm = ChatGroq(model="llama-3.3-70b-versatile", max_tokens=256)
+    response = llm.invoke([HumanMessage(content=prompt)])
+    return json.loads(response.content)
 
 
 # ── Main eval loop ────────────────────────────────────────────────────────────
